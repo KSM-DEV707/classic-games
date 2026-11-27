@@ -48,74 +48,104 @@ export function sanitizeScore(raw: number): number {
   return Math.min(999999999, Math.round(raw));
 }
 
+const inFlightProfileEnsure = new Map<string, Promise<PublicPlayerProfile | null>>();
+
 export async function ensureUserProfile(
   user: User,
   preferredNickname?: string
 ): Promise<PublicPlayerProfile | null> {
   if (!user || !user.emailVerified) return null;
 
-  const userPath = `users/${user.uid}`;
-  const privatePath = `users/${user.uid}/private/info`;
-  const userRef = doc(db, 'users', user.uid);
-  const privateRef = doc(db, 'users', user.uid, 'private', 'info');
-
-  let existingSnap;
-  try {
-    existingSnap = await getDoc(userRef);
-  } catch (error) {
-    handleFirestoreError(error, OperationType.GET, userPath);
+  const existingInFlight = inFlightProfileEnsure.get(user.uid);
+  if (existingInFlight && !preferredNickname) {
+    return existingInFlight;
   }
 
-  if (existingSnap && existingSnap.exists()) {
-    const data = existingSnap.data() as PublicPlayerProfile;
-    if (preferredNickname && preferredNickname.trim() && preferredNickname.trim() !== data.nickname) {
-      const nextNick = sanitizeNickname(preferredNickname, user.email);
-      try {
-        await updateDoc(userRef, {
-          nickname: nextNick,
-          updatedAt: serverTimestamp(),
-        });
-        return { ...data, nickname: nextNick };
-      } catch (error) {
-        handleFirestoreError(error, OperationType.UPDATE, userPath);
-      }
+  const run = async (): Promise<PublicPlayerProfile | null> => {
+    const userPath = `users/${user.uid}`;
+    const privatePath = `users/${user.uid}/private/info`;
+    const userRef = doc(db, 'users', user.uid);
+    const privateRef = doc(db, 'users', user.uid, 'private', 'info');
+
+    let existingSnap;
+    try {
+      existingSnap = await getDoc(userRef);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.GET, userPath);
     }
-    return data;
-  }
 
-  const nickname = sanitizeNickname(preferredNickname || user.displayName, user.email);
-  const email = (user.email || `${user.uid}@retro.local`).slice(0, 160);
+    if (existingSnap && existingSnap.exists()) {
+      const data = existingSnap.data() as PublicPlayerProfile;
+      if (
+        preferredNickname &&
+        preferredNickname.trim() &&
+        preferredNickname.trim() !== data.nickname
+      ) {
+        const nextNick = sanitizeNickname(preferredNickname, user.email);
+        try {
+          await updateDoc(userRef, {
+            nickname: nextNick,
+            updatedAt: serverTimestamp(),
+          });
+          return { ...data, nickname: nextNick };
+        } catch (error) {
+          handleFirestoreError(error, OperationType.UPDATE, userPath);
+        }
+      }
+      return data;
+    }
 
-  const batch = writeBatch(db);
-  batch.set(userRef, {
-    uid: user.uid,
-    nickname,
-    totalScore: 0,
-    gamesPlayed: 0,
-    isPublic: true,
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
-  });
-  batch.set(privateRef, {
-    uid: user.uid,
-    email,
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
-  });
+    const nickname = sanitizeNickname(preferredNickname || user.displayName, user.email);
+    const email = (user.email || `${user.uid}@retro.local`).slice(0, 160);
 
-  try {
-    await batch.commit();
-  } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, `${userPath} + ${privatePath}`);
-  }
+    const batch = writeBatch(db);
+    batch.set(userRef, {
+      uid: user.uid,
+      nickname,
+      totalScore: 0,
+      gamesPlayed: 0,
+      isPublic: true,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    batch.set(privateRef, {
+      uid: user.uid,
+      email,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
 
-  return {
-    uid: user.uid,
-    nickname,
-    totalScore: 0,
-    gamesPlayed: 0,
-    isPublic: true,
+    try {
+      await batch.commit();
+    } catch (error) {
+      // If a concurrent login write created the doc first, re-read before failing
+      try {
+        const retrySnap = await getDoc(userRef);
+        if (retrySnap.exists()) {
+          return retrySnap.data() as PublicPlayerProfile;
+        }
+      } catch {
+        // Fall through to structured error handler
+      }
+      handleFirestoreError(error, OperationType.WRITE, `${userPath} + ${privatePath}`);
+    }
+
+    return {
+      uid: user.uid,
+      nickname,
+      totalScore: 0,
+      gamesPlayed: 0,
+      isPublic: true,
+    };
   };
+
+  const promise = run().finally(() => {
+    if (inFlightProfileEnsure.get(user.uid) === promise) {
+      inFlightProfileEnsure.delete(user.uid);
+    }
+  });
+  inFlightProfileEnsure.set(user.uid, promise);
+  return promise;
 }
 
 export async function updateNickname(user: User, nextNickname: string): Promise<string> {

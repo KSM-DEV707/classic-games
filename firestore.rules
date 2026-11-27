@@ -135,7 +135,7 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      allow get: if isValidId(userId) && (isOwner(userId) || existing().isPublic == true);
+      allow get: if isValidId(userId) && (isOwner(userId) || (resource != null && existing().isPublic == true));
       allow list: if existing().isPublic == true;
 
       allow create: if isVerifiedOwner(userId)
@@ -188,7 +188,7 @@ service cloud.firestore {
     }
 
     match /rankings/{entryId} {
-      allow get: if isValidId(entryId) && existing().isPublic == true;
+      allow get: if isValidId(entryId) && ((resource == null && isSignedIn()) || (resource != null && existing().isPublic == true));
       allow list: if existing().isPublic == true;
 
       allow create: if isVerified()
