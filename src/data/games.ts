@@ -1,6 +1,6 @@
 import { GameEntry } from '../types/game';
 
-export const HERO_IMAGE_PATH = '/src/assets/images/hero_retro_arcade_1795776244965.jpg';
+export const HERO_IMAGE_PATH = './src/assets/images/hero_retro_arcade_1795776244965.jpg';
 
 export const GAMES_CATALOG: GameEntry[] = [
   {
@@ -13,7 +13,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '퍼즐',
     players: '1인용',
     description: '7가지 블록을 회전해 빈틈없이 줄을 채워 지우는 휴대용 퍼즐의 정석입니다.',
-    coverImage: '/src/assets/images/cover_block_drop_1795776246182.jpg',
+    coverImage: './src/assets/images/cover_block_drop_1795776246182.jpg',
     accentHex: '#F59E0B',
     featured: true,
     controls: [
@@ -34,7 +34,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '슈팅',
     players: '1인용',
     description: '방어 벙커 뒤에서 대열을 맞춰 내려오는 외계 함대를 격추하는 원조 슈팅 명작입니다.',
-    coverImage: '/src/assets/images/cover_space_invaders_1795776244711.jpg',
+    coverImage: './src/assets/images/cover_space_invaders_1795776244711.jpg',
     accentHex: '#E53935',
     featured: true,
     controls: [
@@ -52,7 +52,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '미로 액션',
     players: '1인용',
     description: '개성 있는 4명의 고스트를 피해 미로 속 쿠키와 파워 펠릿을 모두 모으세요.',
-    coverImage: '/src/assets/images/cover_pac_maze_1795776244927.jpg',
+    coverImage: './src/assets/images/cover_pac_maze_1795776244927.jpg',
     accentHex: '#FACC15',
     featured: true,
     controls: [{ key: '방향키 / WASD', action: '미로 이동' }],
@@ -67,7 +67,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '종스크롤 슈팅',
     players: '1인용',
     description: '트윈 레이저와 실드 아이템을 챙겨 3스테이지마다 등장하는 기함을 격파하세요.',
-    coverImage: '/src/assets/images/cover_star_fighter_1795776246489.jpg',
+    coverImage: './src/assets/images/cover_star_fighter_1795776246489.jpg',
     accentHex: '#38BDF8',
     featured: true,
     controls: [
@@ -85,7 +85,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '아케이드 액션',
     players: '1인용',
     description: '질주하는 차량과 흐르는 강물 위 통나무를 건너 5곳의 안전 지대에 도착하세요.',
-    coverImage: '/src/assets/images/cover_river_hopper_1795776245939.jpg',
+    coverImage: './src/assets/images/cover_river_hopper_1795776245939.jpg',
     accentHex: '#22C55E',
     controls: [{ key: '방향키 / WASD', action: '전후좌우 점프' }],
   },
@@ -176,7 +176,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '벡터 슈팅',
     players: '1인용',
     description: '무중력 관성을 제어하며 사방에서 날아오는 소행성을 쪼개고 격파하는 벡터 슈팅의 전설입니다.',
-    coverImage: '/src/assets/images/cover_asteroids_1795777350421.jpg',
+    coverImage: './src/assets/images/cover_asteroids_1795777350421.jpg',
     accentHex: '#38BDF8',
     featured: true,
     controls: [
@@ -196,7 +196,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '고정 슈팅',
     players: '1인용',
     description: '버섯 숲 사이를 구불구불 내려오는 지네와 거미를 저격해 정원을 지켜내는 고전 아케이드 슈터입니다.',
-    coverImage: '/src/assets/images/cover_centipede_1795777350835.jpg',
+    coverImage: './src/assets/images/cover_centipede_1795777350835.jpg',
     accentHex: '#22C55E',
     controls: [
       { key: '방향키 / WASD', action: '사수 이동' },
@@ -213,7 +213,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '레이싱',
     players: '1인용',
     description: '혼잡한 고속도로에서 라이벌 차량을 추월하고 연료통을 확보하며 최고 속도로 질주하세요.',
-    coverImage: '/src/assets/images/cover_road_racer_1795777351081.jpg',
+    coverImage: './src/assets/images/cover_road_racer_1795777351081.jpg',
     accentHex: '#E53935',
     controls: [
       { key: '← / →', action: '차선 조향' },
@@ -231,7 +231,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '스포츠',
     players: '1~2인용',
     description: '비디오 게임 역사의 출발점이 된 2인용 탁구 아케이드! 1인 AI 대전과 로컬 2인 대전을 모두 지원합니다.',
-    coverImage: '/src/assets/images/cover_table_pong_1795777350848.jpg',
+    coverImage: './src/assets/images/cover_table_pong_1795777350848.jpg',
     accentHex: '#F4F4F0',
     controls: [
       { key: 'W / S', action: '1P 패들 이동' },
@@ -248,7 +248,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '디펜스 슈팅',
     players: '1인용',
     description: '하늘에서 쏟아지는 탄도 미사일 궤적을 예측해 요격탄을 발사하고 6개 도시를 방어하세요.',
-    coverImage: '/src/assets/images/cover_missile_command_1795777352367.jpg',
+    coverImage: './src/assets/images/cover_missile_command_1795777352367.jpg',
     accentHex: '#F59E0B',
     controls: [
       { key: '마우스 클릭', action: '조준 지점 요격' },
@@ -265,7 +265,7 @@ export const GAMES_CATALOG: GameEntry[] = [
     genre: '퍼즐 슈팅',
     players: '1인용',
     description: '벽 반사를 이용해 같은 색 구슬 3개 이상을 연결하고 연쇄 낙하 콤보를 터뜨리는 퍼즐 슈팅입니다.',
-    coverImage: '/src/assets/images/cover_bubble_dragon_1795777353031.jpg',
+    coverImage: './src/assets/images/cover_bubble_dragon_1795777353031.jpg',
     accentHex: '#A855F7',
     controls: [
       { key: '← / →', action: '발사 각도 조준' },
