@@ -1,0 +1,8 @@
+{
+  "name": "레트로 아카이브",
+  "description": "고전 명작 아케이드, 휴대용 게임과 NES 및 CHIP-8 에뮬레이터를 브라우저에서 바로 즐길 수 있는 클래식 게임 아카이브",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
